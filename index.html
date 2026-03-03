@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="বাংলা কোডিং এরর লাইব্রেরি - প্রোগ্রামিং এরর সমাধান">
+    <title>Bangla Coding Error Library</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-container">
+            <div class="preloader-logo">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" stroke="#4ade80" stroke-width="2" class="circle-outer"/>
+                    <circle cx="12" cy="12" r="6" stroke="#1e3a5f" stroke-width="2" class="circle-inner"/>
+                    <path d="M8 3L4 7L8 11" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 3L20 7L16 11" stroke="#1e3a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 3L10 21" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="preloader-ring">
+                <div class="ring"></div>
+                <div class="ring"></div>
+                <div class="ring"></div>
+            </div>
+            <div class="preloader-glow"></div>
+            <p class="loading-text">Bangla Coding Error Library</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-brand">
+                <div class="brand-link">
+                    <div class="brand-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-bengali">কোডিং এরর লাইব্রেরি</span>
+                        <span class="brand-english">Coding Error Library</span>
+                    </div>
+                </div>
+            </a>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">হোম</a>
+                <a href="#languages" class="nav-link">ভাষাসমূহ</a>
+                <a href="#python-errors" class="nav-link">এরর</a>
+                <a href="#contact" class="nav-link">যোগাযোগ</a>
+            </div>
+            <div class="nav-actions">
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun light-icon"></i>
+                    <i class="fas fa-moon dark-icon"></i>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-background">
+            <div class="hero-particles"></div>
+            <div class="hero-gradient"></div>
+            <div class="hero-pattern"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-icon">🚀</span>
+                <span>বাংলায় প্রোগ্রামিং শিখুন</span>
+            </div>
+            
+            <h1 class="hero-title">
+                <span class="title-line">কোডিং এরর</span>
+                <span class="title-highlight">সমাধান পাবেন</span>
+            </h1>
+            
+            <p class="hero-description">
+                সবচেয়ে সাধারণ প্রোগ্রামিং এররগুলি খুঁজুন এবং তাদের সমাধান বাংলায় জানুন। 
+                পাইথন, জাভাস্ক্রিপ্ট, জাভা, সি++, এইচটিএমএল এবং আরও অনেক ভাষার এরর সমাধান পাবেন।
+            </p>
+            
+            <!-- Hero Search -->
+            <div class="hero-search">
+                <div class="search-container">
+                    <div class="search-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <input type="text" class="search-input" id="mainSearch" placeholder="এরর খুঁজুন... (e.g. SyntaxError)">
+                    <button class="search-button" id="searchButton">
+                        <span>খুঁজুন</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Search Results (Chat Style) -->
+                <div class="search-results" id="searchResults">
+                    <div class="results-container" id="resultsContainer"></div>
+                </div>
+                
+                <!-- Search Suggestions -->
+                <div class="search-suggestions">
+                    <span class="suggestion-label">জনপ্রিয়:</span>
+                    <button class="suggestion-tag" data-search="SyntaxError">SyntaxError</button>
+                    <button class="suggestion-tag" data-search="TypeError">TypeError</button>
+                    <button class="suggestion-tag" data-search="NullPointer">NullPointer</button>
+                    <button class="suggestion-tag" data-search="undefined">undefined</button>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">এরর টাইপ</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">প্রোগ্রামিং ভাষা</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">বাংলায় সমাধান</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Button -->
+        <div class="hero-scroll">
+            <a href="#languages" class="scroll-btn">
+                <span>স্ক্রল করুন</span>
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Programming Languages Section -->
+    <section class="languages-section section-container" id="languages">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fas fa-code"></i>
+                <span>সাপোর্টেড ভাষাসমূহ</span>
+            </div>
+            <h2 class="section-title">যেসব ভাষায় এরর সমাধান পাবেন</h2>
+            <p class="section-description">
+                আমরা বিভিন্ন প্রোগ্রামিং ভাষার সাধারণ এররগুলি এবং তাদের সমাধান বাংলায় প্রদান করি।
+            </p>
+        </div>
+        
+        <div class="languages-grid">
+            <!-- Python Card -->
+            <div class="language-card">
+                <div class="card-header python-header">
+                    <div class="card-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <div class="card-title">
+                        <h3>Python</h3>
+                        <span>পাইথন প্রোগ্রামিং</span>
+                    </div>
+                    <span class="card-badge">POPULAR</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">
+                        পাইথনে সবচেয়ে সাধারণ এররগুলি এবং তাদের সমাধান।
+                    </p>
+                    <ul class="card-features">
+                        <li><i class="fas fa-check"></i> IndentationError</li>
+                        <li><i class="fas fa-check"></i> SyntaxError</li>
+                        <li><i class="fas fa-check"></i> NameError</li>
+                        <li><i class="fas fa-check"></i> TypeError</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="#python-errors" class="card-btn">
+                        দেখুন <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- JavaScript Card -->
+            <div class="language-card">
+                <div class="card-header js-header">
+                    <div class="card-icon">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <div class="card-title">
+                        <h3>JavaScript</h3>
+                        <span>জাভাস্ক্রিপ্ট</span>
+                    </div>
+                    <span class="card-badge">WEB</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">
+                        জাভাস্ক্রিপ্ট এরর এবং ওয়েব ডেভেলপমেন্ট সমাধান।
+                    </p>
+                    <ul class="card-features">
+                        <li><i class="fas fa-check"></i> undefined is not</li>
+                        <li><i class="fas fa-check"></i> Cannot read property</li>
+                        <li><i class="fas fa-check"></i> CORS Error</li>
+                        <li><i class="fas fa-check"></i> TypeError</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="#javascript-errors" class="card-btn">
+                        দেখুন <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Java Card -->
+            <div class="language-card">
+                <div class="card-header java-header">
+                    <div class="card-icon">
+                        <i class="fab fa-java"></i>
+                    </div>
+                    <div class="card-title">
+                        <h3>Java</h3>
+                        <span>জাভা প্রোগ্রামিং</span>
+                    </div>
+                    <span class="card-badge">ENTERPRISE</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">
+                        জাভা প্রোগ্রামিং এরর এবং সমাধান।
+                    </p>
+                    <ul class="card-features">
+                        <li><i class="fas fa-check"></i> NullPointerException</li>
+                        <li><i class="fas fa-check"></i> ArrayIndexOutOfBounds</li>
+                        <li><i class="fas fa-check"></i> ClassNotFoundException</li>
+                        <li><i class="fas fa-check"></i> NoSuchMethodError</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="#java-errors" class="card-btn">
+                        দেখুন <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- C++ Card -->
+            <div class="language-card">
+                <div class="card-header cpp-header">
+                    <div class="card-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="card-title">
+                        <h3>C++</h3>
+                        <span>সি প্লাস প্লাস</span>
+                    </div>
+                    <span class="card-badge">SYSTEM</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">
+                        সি++ প্রোগ্রামিং এরর এবং সমাধান।
+                    </p>
+                    <ul class="card-features">
+                        <li><i class="fas fa-check"></i> Segmentation Fault</li>
+                        <li><i class="fas fa-check"></i> Memory Leak</li>
+                        <li><i class="fas fa-check"></i> Compilation Error</li>
+                        <li><i class="fas fa-check"></i> Linker Error</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="#cpp-errors" class="card-btn">
+                        দেখুন <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- HTML Card -->
+            <div class="language-card">
+                <div class="card-header html-header">
+                    <div class="card-icon">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <div class="card-title">
+                        <h3>HTML</h3>
+                        <span>এইচটিএমএল</span>
+                    </div>
+                    <span class="card-badge">WEB</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">
+                        এইচটিএমএল এবং ওয়েব পেজ এরর সমাধান।
+                    </p>
+                    <ul class="card-features">
+                        <li><i class="fas fa-check"></i> Tag Not Closed</li>
+                        <li><i class="fas fa-check"></i> Invalid Attribute</li>
+                        <li><i class="fas fa-check"></i> DOCTYPE Missing</li>
+                        <li><i class="fas fa-check"></i> Encoding Issue</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="#html-errors" class="card-btn">
+                        দেখুন <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- SQL Card -->
+            <div class="language-card">
+                <div class="card-header sql-header">
+                    <div class="card-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="card-title">
+                        <h3>SQL</h3>
+                        <span>ডেটাবেস কোয়েরি</span>
+                    </div>
+                    <span class="card-badge">DATA</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">
+                        এসকিউএল ডেটাবেস এরর এবং সমাধান।
+                    </p>
+                    <ul class="card-features">
+                        <li><i class="fas fa-check"></i> Syntax Error</li>
+                        <li><i class="fas fa-check"></i> Connection Failed</li>
+                        <li><i class="fas fa-check"></i> Table Not Found</li>
+                        <li><i class="fas fa-check"></i> Constraint Error</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="#sql-errors" class="card-btn">
+                        দেখুন <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Python Errors Section -->
+    <section class="errors-section section-container" id="python-errors">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fab fa-python"></i>
+                <span>পাইথন এরর</span>
+            </div>
+            <h2 class="section-title">সাধারণ পাইথন এরর সমাধান</h2>
+        </div>
+        
+        <div class="errors-list">
+            <!-- Error 1 -->
+            <div class="error-card" data-error="SyntaxError">
+                <div class="error-header">
+                    <div class="error-number">1</div>
+                    <div class="error-title-group">
+                        <h3 class="error-title">SyntaxError</h3>
+                        <span class="error-code">Python</span>
+                    </div>
+                    <span class="error-severity severity-high">
+                        <i class="fas fa-exclamation-circle"></i> উচ্চ
+                    </span>
+                </div>
+                <div class="error-content">
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">?</span>
+                            সমস্যা
+                        </h4>
+                        <p class="error-description">
+                            কোডের বাক্য গঠনে ভুল থাকলে এই এরর দেখা যায়। এটি সবচেয়ে সাধারণ এরর।
+                        </p>
+                    </div>
+                    
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">✓</span>
+                            সমাধান
+                        </h4>
+                        <div class="code-block-wrapper">
+                            <div class="code-block-header">
+                                <span class="code-lang">সঠিক কোড</span>
+                                <button class="copy-btn" data-code="x = 5
+y = 3
+if x > y:
+    print('x y এর চেয়ে বড়')">
+                                    <i class="fas fa-copy"></i> কপি
+                                </button>
+                            </div>
+                            <pre class="code-block"><code>x = 5
+y = 3
+if x > y:
+    print('x y এর চেয়ে বড়')</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Error 2 -->
+            <div class="error-card" data-error="IndentationError">
+                <div class="error-header">
+                    <div class="error-number">2</div>
+                    <div class="error-title-group">
+                        <h3 class="error-title">IndentationError</h3>
+                        <span class="error-code">Python</span>
+                    </div>
+                    <span class="error-severity severity-high">
+                        <i class="fas fa-exclamation-circle"></i> উচ্চ
+                    </span>
+                </div>
+                <div class="error-content">
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">?</span>
+                            সমস্যা
+                        </h4>
+                        <p class="error-description">
+                            পাইথনে ইন্ডেন্টেশন (ফাঁক) rtdyvery important। ভুল ইন্ডেন্টেশনে এই এরর হয়।
+                        </p>
+                    </div>
+                    
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">✓</span>
+                            সমাধান
+                        </h4>
+                        <div class="code-block-wrapper">
+                            <div class="code-block-header">
+                                <span class="code-lang">সঠিক কোড</span>
+                                <button class="copy-btn" data-code="for i in range(5):
+    print(i)">
+                                    <i class="fas fa-copy"></i> কপি
+                                </button>
+                            </div>
+                            <pre class="code-block"><code>for i in range(5):
+    print(i)</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Error 3 -->
+            <div class="error-card" data-error="NameError">
+                <div class="error-header">
+                    <div class="error-number">3</div>
+                    <div class="error-title-group">
+                        <h3 class="error-title">NameError</h3>
+                        <span class="error-code">Python</span>
+                    </div>
+                    <span class="error-severity severity-medium">
+                        <i class="fas fa-exclamation-triangle"></i> মাঝারি
+                    </span>
+                </div>
+                <div class="error-content">
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">?</span>
+                            সমস্যা
+                        </h4>
+                        <p class="error-description">
+                            যখন কোনো ভেরিয়েবল বা ফাংশন আগে ডিফাইন করা হয়নি তখন এই এরর হয়।
+                        </p>
+                    </div>
+                    
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">✓</span>
+                            সমাধান
+                        </h4>
+                        <div class="code-block-wrapper">
+                            <div class="code-block-header">
+                                <span class="code-lang">সঠিক কোড</span>
+                                <button class="copy-btn" data-code="name = 'আলি'
+print(name)">
+                                    <i class="fas fa-copy"></i> কপি
+                                </button>
+                            </div>
+                            <pre class="code-block"><code>name = 'আলি'
+print(name)</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Error 4 -->
+            <div class="error-card" data-error="TypeError">
+                <div class="error-header">
+                    <div class="error-number">4</div>
+                    <div class="error-title-group">
+                        <h3 class="error-title">TypeError</h3>
+                        <span class="error-code">Python</span>
+                    </div>
+                    <span class="error-severity severity-medium">
+                        <i class="fas fa-exclamation-triangle"></i> মাঝারি
+                    </span>
+                </div>
+                <div class="error-content">
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">?</span>
+                            সমস্যা
+                        </h4>
+                        <p class="error-description">
+                            ভুল ডেটা টাইপে অপারেশন করলে এই এরর হয়।
+                        </p>
+                    </div>
+                    
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">✓</span>
+                            সমাধান
+                        </h4>
+                        <div class="code-block-wrapper">
+                            <div class="code-block-header">
+                                <span class="code-lang">সঠিক কোড</span>
+                                <button class="copy-btn" data-code="num1 = 10
+num2 = 5
+result = num1 + num2
+print(result)">
+                                    <i class="fas fa-copy"></i> কপি
+                                </button>
+                            </div>
+                            <pre class="code-block"><code>num1 = 10
+num2 = 5
+result = num1 + num2
+print(result)</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Error 5 -->
+            <div class="error-card" data-error="IndexError">
+                <div class="error-header">
+                    <div class="error-number">5</div>
+                    <div class="error-title-group">
+                        <h3 class="error-title">IndexError</h3>
+                        <span class="error-code">Python</span>
+                    </div>
+                    <span class="error-severity severity-medium">
+                        <i class="fas fa-exclamation-triangle"></i> মাঝারি
+                    </span>
+                </div>
+                <div class="error-content">
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">?</span>
+                            সমস্যা
+                        </h4>
+                        <p class="error-description">
+                            লিস্টের অবৈধ ইনডেক্স ব্যবহার করলে এই এরর হয়।
+                        </p>
+                    </div>
+                    
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">✓</span>
+                            সমাধান
+                        </h4>
+                        <div class="code-block-wrapper">
+                            <div class="code-block-header">
+                                <span class="code-lang">সঠিক কোড</span>
+                                <button class="copy-btn" data-code="fruits = ['আম', 'কলা', 'জাম']
+print(fruits[0])
+print(fruits[2])">
+                                    <i class="fas fa-copy"></i> কপি
+                                </button>
+                            </div>
+                            <pre class="code-block"><code>fruits = ['আম', 'কলা', 'জাম']
+print(fruits[0])
+print(fruits[2])</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Errors Section -->
+    <section class="errors-section section-container" id="javascript-errors">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fab fa-js"></i>
+                <span>জাভাস্ক্রিপ্ট এরর</span>
+            </div>
+            <h2 class="section-title">সাধারণ জাভাস্ক্রিপ্ট এরর সমাধান</h2>
+        </div>
+        
+        <div class="errors-list">
+            <!-- JS Error 1 -->
+            <div class="error-card" data-error="undefined is not">
+                <div class="error-header">
+                    <div class="error-number">1</div>
+                    <div class="error-title-group">
+                        <h3 class="error-title">undefined is not a function</h3>
+                        <span class="error-code">JavaScript</span>
+                    </div>
+                    <span class="error-severity severity-high">
+                        <i class="fas fa-exclamation-circle"></i> উচ্চ
+                    </span>
+                </div>
+                <div class="error-content">
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">?</span>
+                            সমস্যা
+                        </h4>
+                        <p class="error-description">
+                            কোনো ফাংশন সঠিকভাবে কল না করলে এই এরর দেখা যায়।
+                        </p>
+                    </div>
+                    
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">✓</span>
+                            সমাধান
+                        </h4>
+                        <div class="code-block-wrapper">
+                            <div class="code-block-header">
+                                <span class="code-lang">সঠিক কোড</span>
+                                <button class="copy-btn" data-code="function greet(name) {
+    return 'হ্যালো, ' + name;
+}
+console.log(greet('আলি'));">
+                                    <i class="fas fa-copy"></i> কপি
+                                </button>
+                            </div>
+                            <pre class="code-block"><code>function greet(name) {
+    return 'হ্যালো, ' + name;
+}
+console.log(greet('আলি'));</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- JS Error 2 -->
+            <div class="error-card" data-error="Cannot read property">
+                <div class="error-header">
+                    <div class="error-number">2</div>
+                    <div class="error-title-group">
+                        <h3 class="error-title">Cannot read property of undefined</h3>
+                        <span class="error-code">JavaScript</span>
+                    </div>
+                    <span class="error-severity severity-high">
+                        <i class="fas fa-exclamation-circle"></i> উচ্চ
+                    </span>
+                </div>
+                <div class="error-content">
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">?</span>
+                            সমস্যা
+                        </h4>
+                        <p class="error-description">
+                            কোনো অবজেক্ট না থাকলে তার প্রোপার্টি পড়তে গেলে এই এরর হয়।
+                        </p>
+                    </div>
+                    
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">✓</span>
+                            সমাধান
+                        </h4>
+                        <div class="code-block-wrapper">
+                            <div class="code-block-header">
+                                <span class="code-lang">সঠিক কোড</span>
+                                <button class="copy-btn" data-code="const person = {
+    name: 'আলি',
+    age: 25
+};
+console.log(person.name);">
+                                    <i class="fas fa-copy"></i> কপি
+                                </button>
+                            </div>
+                            <pre class="code-block"><code>const person = {
+    name: 'আলি',
+    age: 25
+};
+console.log(person.name);</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- JS Error 3 -->
+            <div class="error-card" data-error="CORS">
+                <div class="error-header">
+                    <div class="error-number">3</div>
+                    <div class="error-title-group">
+                        <h3 class="error-title">CORS Error</h3>
+                        <span class="error-code">JavaScript</span>
+                    </div>
+                    <span class="error-severity severity-medium">
+                        <i class="fas fa-exclamation-triangle"></i> মাঝারি
+                    </span>
+                </div>
+                <div class="error-content">
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">?</span>
+                            সমস্যা
+                        </h4>
+                        <p class="error-description">
+                            এক অরিজিন থেকে অন্য অরিজিনে রিকোয়েস্ট করলে এই এরর হয়।
+                        </p>
+                    </div>
+                    
+                    <div class="error-section">
+                        <h4 class="section-subtitle">
+                            <span class="section-icon">✓</span>
+                            সমাধান
+                        </h4>
+                        <div class="code-block-wrapper">
+                            <div class="code-block-header">
+                                <span class="code-lang">সার্ভার সাইড</span>
+                                <button class="copy-btn" data-code="res.setHeader('Access-Control-Allow-Origin', '*');
+res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+res.setHeader('Access-Control-Allow-Headers', 'Content-Type');">
+                                    <i class="fas fa-copy"></i> কপি
+                                </button>
+                            </div>
+                            <pre class="code-block"><code>res.setHeader('Access-Control-Allow-Origin', '*');
+res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+res.setHeader('Access-Control-Allow-Headers', 'Content-Type');</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple Footer -->
+    <footer class="simple-footer" id="contact">
+        <div class="simple-footer-content">
+            <!-- Particle Canvas -->
+            <canvas id="footerParticles" class="footer-particles-canvas"></canvas>
+            
+            <div class="footer-social">
+                <a href="https://www.facebook.com/turad.ahmed.1/" target="_blank" class="facebook" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/md-turad-ahamed-221028255/" target="_blank" class="linkedin" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/TuradCSP" target="_blank" class="github" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+            
+            <div class="footer-credit">
+                <p>Developed by</p>
+                <strong>TuradCsp</strong>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <p class="footer-copyright">© 2026 Bangla Coding Error Library. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Chat Bot Widget -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header" id="chatHeader">
+            <div class="chat-header-info">
+                <i class="fas fa-robot"></i>
+                <span>কোডিং সহায়ক বট</span>
+            </div>
+            <button class="chat-close" id="chatClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-message bot-message">
+                <div class="message-content">
+                    <p>হ্যালো! 👋</p>
+                    <p>আমি আপনার কোডিং সহায়ক।</p>
+                    <p>আপনি যেকোনো এরর সম্পর্কে জিজ্ঞাসা করতে পারেন।</p>
+                </div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chatInput" placeholder="এরর লিখুন... (e.g. SyntaxError)">
+            <button class="chat-send" id="chatSend">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Chat Toggle Button -->
+    <button class="chat-toggle" id="chatToggle">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Force hide preloader after 2 seconds -->
+    <script>
+        setTimeout(function() {
+            var preloader = document.getElementById('preloader');
+            if (preloader) {
+                preloader.style.display = 'none';
+                preloader.style.visibility = 'hidden';
+                preloader.style.opacity = '0';
+            }
+        }, 2000);
+        
+        // Chat Bot Functionality
+        (function() {
+            const chatWidget = document.getElementById('chatWidget');
+            const chatToggle = document.getElementById('chatToggle');
+            const chatClose = document.getElementById('chatClose');
+            const chatInput = document.getElementById('chatInput');
+            const chatSend = document.getElementById('chatSend');
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // Error responses database
+            const errorResponses = {
+                'syntaxerror': {
+                    name: 'SyntaxError',
+                    problem: 'কোডের বাক্য গঠনে ভুল থাকলে এই এরর দেখা যায়।',
+                    solution: 'কোডের সিনট্যাক্স ঠিক করুন। যেমন: বন্ধনী, কমা, সেমিকোলন ইত্যাদি চেক করুন।'
+                },
+                'indentationerror': {
+                    name: 'IndentationError',
+                    problem: 'পাইথনে ইন্ডেন্টেশন (ফাঁক) ভুল থাকলে এই এরর হয়।',
+                    solution: 'for/if/while লুপের পরে সঠিক ইন্ডেন্টেশন দিন।'
+                },
+                'nameerror': {
+                    name: 'NameError',
+                    problem: 'ভেরিয়েবল আগে ডিফাইন না করলে এই এরর হয়।',
+                    solution: 'ভেরিয়েবল ব্যবহার করার আগে ডিফাইন করুন।'
+                },
+                'typeerror': {
+                    name: 'TypeError',
+                    problem: 'ভুল ডেটা টাইপে অপারেশন করলে এই এরর হয়।',
+                    solution: 'ডেটা টাইপ মিলিয়ে নিন। স্ট্রিং এবং নম্বর যোগ করতে পারবেন না।'
+                },
+                'indexerror': {
+                    name: 'IndexError',
+                    problem: 'লিস্টের বাইরের ইনডেক্স ব্যবহার করলে এই এরর হয়।',
+                    solution: 'লিস্টের দৈর্ঘ্য চেক করে তারপর ইনডেক্স ব্যবহার করুন।'
+                },
+                'undefined': {
+                    name: 'undefined is not a function',
+                    problem: 'ফাংশন সঠিকভাবে কল না করলে এই এরর হয়।',
+                    solution: 'ফাংশন সঠিক নামে এবং সঠিকভাবে কল করুন।'
+                },
+                'nullpointer': {
+                    name: 'NullPointerException',
+                    problem: 'নাল অবজেক্ট ব্যবহার করলে এই এরর হয়।',
+                    solution: 'অবজেক্ট নাল কিনা চেক করে তারপর ব্যবহার করুন।'
+                }
+            };
+            
+            // Toggle chat widget
+            chatToggle.addEventListener('click', function() {
+                chatWidget.classList.add('active');
+                chatToggle.style.display = 'none';
+            });
+            
+            chatClose.addEventListener('click', function() {
+                chatWidget.classList.remove('active');
+                chatToggle.style.display = 'flex';
+            });
+            
+            // Send message function
+            function sendMessage() {
+                const message = chatInput.value.trim().toLowerCase();
+                if (message) {
+                    // Add user message
+                    const userMsg = document.createElement('div');
+                    userMsg.className = 'chat-message user-message';
+                    userMsg.innerHTML = '<div class="message-content"><p>' + chatInput.value + '</p></div>';
+                    chatMessages.appendChild(userMsg);
+                    chatInput.value = '';
+                    
+                    // Scroll to bottom
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                    
+                    // Find and send bot response
+                    setTimeout(function() {
+                        let response = null;
+                        for (const key in errorResponses) {
+                            if (message.includes(key)) {
+                                response = errorResponses[key];
+                                break;
+                            }
+                        }
+                        
+                        if (response) {
+                            const botMsg = document.createElement('div');
+                            botMsg.className = 'chat-message bot-message';
+                            botMsg.innerHTML = '<div class="message-content"><strong>' + response.name + '</strong><p><b>সমস্যা:</b> ' + response.problem + '</p><p><b>সমাধান:</b> ' + response.solution + '</p></div>';
+                            chatMessages.appendChild(botMsg);
+                        } else {
+                            const botMsg = document.createElement('div');
+                            botMsg.className = 'chat-message bot-message';
+                            botMsg.innerHTML = '<div class="message-content"><p>দুঃখিত, আমি এই এরর খুঁজে পাইনি।</p><p>নিচের এররগুলি থেকে চেস্টা করুন:</p><p>SyntaxError, IndentationError, NameError, TypeError, IndexError, undefined, NullPointer</p></div>';
+                            chatMessages.appendChild(botMsg);
+                        }
+                        
+                        chatMessages.scrollTop = chatMessages.scrollHeight;
+                    }, 500);
+                }
+            }
+            
+            // Send on button click
+            chatSend.addEventListener('click', sendMessage);
+            
+            // Send on Enter key
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        })();
+    </script>
+    
+    <!-- Chat Bot CSS -->
+    <style>
+        .chat-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0ea5e9 0%, #14b8a6 100%);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .chat-toggle:hover {
+            transform: scale(1.1);
+        }
+        
+        .chat-widget {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 380px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-widget.active {
+            display: flex;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #0ea5e9 0%, #14b8a6 100%);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .chat-header-info i {
+            font-size: 20px;
+        }
+        
+        .chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8fafc;
+        }
+        
+        .chat-message {
+            margin-bottom: 15px;
+            display: flex;
+        }
+        
+        .chat-message.user-message {
+            justify-content: flex-end;
+        }
+        
+        .chat-message.bot-message {
+            justify-content: flex-start;
+        }
+        
+        .message-content {
+            max-width: 80%;
+            padding: 12px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .user-message .message-content {
+            background: linear-gradient(135deg, #0ea5e9 0%, #14b8a6 100%);
+            color: white;
+            border-bottom-right-radius: 2px;
+        }
+        
+        .bot-message .message-content {
+            background: white;
+            color: #1e293b;
+            border: 1px solid #e2e8f0;
+            border-bottom-left-radius: 2px;
+        }
+        
+        .bot-message .message-content strong {
+            color: #0ea5e9;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .bot-message .message-content b {
+            color: #14b8a6;
+        }
+        
+        .chat-input-area {
+            padding: 15px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 10px;
+            background: white;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+        }
+        
+        .chat-input:focus {
+            border-color: #0ea5e9;
+        }
+        
+        .chat-send {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0ea5e9 0%, #14b8a6 100%);
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+        
+        .chat-send:hover {
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 480px) {
+            .chat-widget {
+                width: calc(100% - 40px);
+                right: 20px;
+                bottom: 90px;
+                height: 400px;
+            }
+            
+            .chat-toggle {
+                right: 20px;
+                bottom: 20px;
+            }
+        }
+    </style>
+    
+    <!-- Footer Particle Animation Script -->
+    <script>
+        (function() {
+            const canvas = document.getElementById('footerParticles');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const footer = document.querySelector('.simple-footer');
+            if (!footer) return;
+            
+            let particles = [];
+            const config = {
+                particleCount: 50,
+                particleSize: 2,
+                particleColor: 'rgba(0, 217, 255, 0.5)',
+                connectionDistance: 100,
+                speed: 0.3
+            };
+            
+            function initCanvas() {
+                if (footer && canvas) {
+                    canvas.width = footer.offsetWidth;
+                    canvas.height = footer.offsetHeight;
+                }
+            }
+            
+            function createParticles() {
+                particles = [];
+                for (let i = 0; i < config.particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        vx: (Math.random() - 0.5) * config.speed,
+                        vy: (Math.random() - 0.5) * config.speed,
+                        size: Math.random() * config.particleSize + 1
+                    });
+                }
+            }
+            
+            function drawParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                    
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = config.particleColor;
+                    ctx.fill();
+                    
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const pdx = p.x - p2.x;
+                        const pdy = p.y - p2.y;
+                        const pdist = Math.sqrt(pdx * pdx + pdy * pdy);
+                        if (pdist < config.connectionDistance) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = 'rgba(0, 217, 255, ' + (0.15 * (1 - pdist / config.connectionDistance)) + ')';
+                            ctx.lineWidth = 0.5;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(drawParticles);
+            }
+            
+            function handleResize() {
+                initCanvas();
+                createParticles();
+            }
+            
+            initCanvas();
+            createParticles();
+            drawParticles();
+            window.addEventListener('resize', handleResize);
+        })();
+    </script>
+    
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
